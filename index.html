@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Valentine's Surprise ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 60px 40px;
+            border-radius: 30px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            color: #e74c3c;
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #c0392b;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.3em;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        .cute-button {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+            transition: all 0.3s ease;
+            font-family: 'Georgia', serif;
+        }
+
+        .cute-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.6);
+        }
+
+        .cute-button:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .letter {
+            background: #fff9e6;
+            padding: 40px;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            text-align: left;
+            margin: 20px 0;
+            font-style: italic;
+            box-shadow: inset 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .letter p {
+            font-size: 1.1em;
+            color: #333;
+            margin: 15px 0;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 30px;
+            font-size: 1.3em;
+            color: #e74c3c;
+        }
+
+        /* Memory photo placeholder */
+        .photo-frame {
+    width: 100%;
+    max-width: 400px;
+    height: 300px;
+
+    background-image: url("us.jpeg"); /* adjust if needed */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 10px solid white;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 30px auto;
+}
+
+        /* Reasons grid */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .reason-card {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .reason-card h3 {
+            color: #c0392b;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .reason-card p {
+            font-size: 1em;
+            color: #555;
+        }
+
+        /* Quiz styles */
+        .quiz-option {
+            background: #fff;
+            border: 2px solid #f093fb;
+            padding: 15px 30px;
+            margin: 10px 0;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+        }
+
+        .quiz-option:hover {
+            background: #f093fb;
+            color: white;
+            transform: translateX(10px);
+        }
+
+        /* Promise boxes */
+        .promise-box {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 15px;
+            border-left: 5px solid #e74c3c;
+            text-align: left;
+        }
+
+        .promise-box p {
+            font-size: 1.1em;
+            color: #333;
+        }
+
+        /* Countdown */
+        .countdown {
+            background: rgba(231, 76, 60, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 20px 0;
+        }
+
+        .countdown-number {
+            font-size: 4em;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .emoji {
+            font-size: 3em;
+            margin: 20px 0;
+            display: block;
+        }
+
+        /* Navigation dots */
+        .nav-dots {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts background -->
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <!-- Navigation dots -->
+    <div class="nav-dots" id="navDots"></div>
+
+    <!-- Page 1: Welcome -->
+    <div class="page active" id="page1">
+        <div class="content">
+            <h1>Happy Valentine's Day! 💕</h1>
+            <span class="emoji">🌹</span>
+            <p>Hey there,</p>
+            <p>It’s been just 27 days since we met, and here I am giving you something for our very first Valentine’s Day together. This isn’t just a website… it’s my way of expressing how I feel about this journey we’ve started. And I promise you, next year I’ll give you a real surprise.
+
+			FYI — even if this feels a little cringe, please adjust, okay? 😌
+
+			</p>
+            <p>Ready????</p>
+            <button class="cute-button" onclick="nextPage()">From me to you! 💖</button>
+        </div>
+    </div>
+
+    <!-- Page 2: Love Letter -->
+    <div class="page" id="page2">
+        <div class="content">
+            <h2>A Letter From My Heart 💌</h2>
+            <div class="letter">
+                <p>My Dearest,</p>
+                <p>When I saw your profile for the first time, I never knew you would become my special person. Our proposal was confirmed on the second day itself after we met, and from that day on, I waited for that one message from you. And when it came on the 8th, everything changed in the most beautiful way. You made me smile even at the simplest “hey.” </p>
+
+                <p>When we got engaged, I didn’t expect anything because I was afraid of relationships. But without even realizing it, you changed me. We hadn’t talked much, we hadn’t even heard each other’s voices properly, yet you showed me something new and wonderful about life and about you. This journey we have started together is becoming more beautiful than I ever imagined.</p>
+
+                <p>In this short time, you have already started to feel like home. Your compliments brighten my days and make my heart lighter. Every conversation, every shared moment, is gently teaching me how to fall for you, and for us.</p>
+
+
+                <p>We are still learning about each other, and somehow that makes everything even more special. Thank you for being patient, for being open, and for giving us the space to grow together. I’m excited to discover every little thing about you and to slowly build our story, side by side.</p>
+
+                <p>This Valentine’s Day marks the beginning of our journey. With each passing day, I feel more grateful that Allah brought us together. I promise you, we will build a home filled with laughter, love, and peace. A home where you are valued, respected, and cherished always. </p>
+                <div class="signature">Here’s to us, and to all the beautiful memories waiting for us.
+
+				Forever yours. 🤍 ❤️</div>
+            </div>
+            <button class="cute-button" onclick="nextPage()">Next Surprise 🎁</button>
+        </div>
+    </div>
+
+    <!-- Page 3: Reasons Why I Love You -->
+    <div class="page" id="page3">
+        <div class="content">
+            <h2>Things I'm Admire About You 💝</h2>
+            <div class="reasons-grid">
+                <div class="reason-card">
+                    <h3>1. Your Word</h3>
+                    <p>It makes me feel comfortable and puts me at ease instantly.</p>
+                </div>
+                <div class="reason-card">
+                    <h3>2. Your Nature</h3>
+                    <p>You're kind, genuine, and easy to talk to.</p>
+                </div>
+                <div class="reason-card">
+                    <h3>3. Your Understanding</h3>
+                    <p>You're patient as we get to know each other better.</p>
+                </div>
+                
+                <div class="reason-card">
+                    <h3>4. Your Values</h3>
+                    <p>We share similar thoughts about life and what matters most.</p>
+                </div>
+                
+                <div class="reason-card">
+                    <h3>5. Your Respect</h3>
+                    <p>You give me space and respect while building our connection.</p>
+                </div>
+                <div class="reason-card">
+                    <h3>6. The way you notice</h3>
+					<p>You notice even the smallest details in pictures and our chats, and that means more than you know.</p>
+					 </div>
+                <div class="reason-card">
+                    <h3>7. Your Openness</h3>
+                    <p>You share your thoughts and feelings, helping us grow closer.</p>
+                </div>
+                <div class="reason-card">
+                    <h3>8. Our Connection</h3>
+                    <p>What we're building together is already feeling special.</p>
+                </div>
+            </div>
+            <button class="cute-button" onclick="nextPage()">More Surprises! 💫</button>
+        </div>
+    </div>
+
+    <!-- Page 4: Our Memory -->
+    <div class="page" id="page4">
+        <div class="content">
+            <h2>Our Beginning 📸</h2>
+            <p>This is where our story starts...</p>
+            <div class="photo-frame">
+                <span style="font-size: 0.5em;">❤️ Our Journey Begins ❤️</span>
+            </div>
+            <p>Only 7 days in, and we’re already creating beautiful memories through our conversations. Every chat brings us closer and helps us understand each other a little more.</p>
+           
+            <button class="cute-button" onclick="nextPage()">Keep Going! 🌟</button>
+        </div>
+    </div>
+
+    <!-- Page 5: Fun Quiz -->
+    <div class="page" id="page5">
+        <div class="content">
+            <h2>Quick Fun Quiz! 🤔</h2>
+            <p style="font-size: 1.2em; margin: 30px 0;">What am I most excited about in our journey together?</p>
+            <div class="quiz-option" onclick="wrongAnswer(this)">A) The wedding day</div>
+            <div class="quiz-option" onclick="wrongAnswer(this)">B) A day out together</div>
+            <div class="quiz-option" onclick="rightAnswer(this)">C) Getting to know you better every day! ❤️</div>
+            <div class="quiz-option" onclick="wrongAnswer(this)">D) All the celebrations</div>
+            <p id="quizResult" style="margin-top: 20px; font-weight: bold; color: #e74c3c;"></p>
+        </div>
+    </div>
+
+    <!-- Page 6: Promises -->
+    <div class="page" id="page6">
+        <div class="content">
+            <h2>My Promises To You 🤝</h2>
+            <div class="promise-box">
+                <p>💕 I promise to give us time to grow and build our relationship naturally.</p>
+            </div>
+            <div class="promise-box">
+                <p>🌟 I promise to be open, honest, and communicate with you always.</p>
+            </div>
+            <div class="promise-box">
+                <p>☀️ I promise to respect your feelings and give you the space you need.</p>
+            </div>
+            <div class="promise-box">
+                <p>🎭 I promise to discover and appreciate the real you, with patience and care.</p>
+            </div>
+            <div class="promise-box">
+                <p>🏡 I promise to work together to build trust and understanding between us.</p>
+            </div>
+            <div class="promise-box">
+                <p>💍 I promise to make every effort to make this beautiful journey work for both of us.</p>
+            </div>
+
+            <div class="promise-box">
+			    <p>⚽ I promise to never disturb your football time, it's yours, always.</p>
+			</div>
+			<div class="promise-box">
+			    <p>🤲 I promise to include you in every prayer I make, every single day.</p>
+			</div>
+			<div class="promise-box">
+			    <p>🌠 I promise to support every dream you hold, for yourself and for us.</p>
+			</div>
+
+
+
+            <button class="cute-button" onclick="nextPage()">Almost There! 🎉</button>
+        </div>
+    </div>
+
+    <!-- Page 7: Countdown to Forever -->
+    <div class="page" id="page7">
+        <div class="content">
+            <h2>Our Journey So Far 💍</h2>
+            <div class="countdown">
+                <div class="countdown-number" id="daysSince">7</div>
+                <p style="font-size: 1.2em; margin-top: 10px;">Days since we got engaged!</p>
+            </div>
+            <p>One week of getting to know you, and excited for everything ahead... 💒</p>
+            <p style="margin-top: 20px;"></p>
+            <button class="cute-button" onclick="nextPage()">Final Surprise! 🎁</button>
+        </div>
+    </div>
+
+    <!-- Page 8: Final Message -->
+    <div class="page" id="page8">
+        <div class="content">
+            <h1>I'm So Glad We Met! ❤️</h1>
+            <span class="emoji">💕🌹💖</span>
+            <p style="font-size: 1.4em;">Today, tomorrow, and all the days ahead...</p>
+           <p>You know, I prayed every day for someone who could give me a peaceful life. And today, I hope you are that person, my answered prayer. I’m still praying for a beautiful life for us.
+
+			In just one week, you’ve already made such a positive impact on my life. I’m excited to continue discovering more about you, building our connection, and creating our own beautiful story together. Thank you for being part of this journey with me.</p>
+            <p style="font-size: 1.3em; color: #e74c3c; font-weight: bold; margin-top: 30px;">Happy Valentine's Day!</p>
+
+
+
+
+
+			<div class="note-box">
+
+				<p>-FYI-</p>
+			    <p>💌 I planned to give you this exactly a week after we met, but life had other plans. 
+			    This little surprise got delayed,and honestly? I think it was meant to be 
+			    that way. 🌸 Most of these words were written from 7 days of feelings, but by the time 
+			    you're reading this, they've been carried in my heart for a whole month. Some words grew 
+			    with time, some stayed exactly the same because certain feelings don't need more days 
+			    to become real. 🥺✨</p>
+			</div>
+
+
+            <button class="cute-button" onclick="location.reload()">Start Over 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💞'];
+            
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Page navigation
+        let currentPage = 1;
+        const totalPages = 8;
+
+        function nextPage() {
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            currentPage++;
+            if (currentPage <= totalPages) {
+                document.getElementById(`page${currentPage}`).classList.add('active');
+                updateNavDots();
+            }
+        }
+
+        function goToPage(pageNum) {
+            document.getElementById(`page${currentPage}`).classList.remove('active');
+            currentPage = pageNum;
+            document.getElementById(`page${currentPage}`).classList.add('active');
+            updateNavDots();
+        }
+
+        // Navigation dots
+        function createNavDots() {
+            const container = document.getElementById('navDots');
+            for (let i = 1; i <= totalPages; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i === 1) dot.classList.add('active');
+                dot.onclick = () => goToPage(i);
+                container.appendChild(dot);
+            }
+        }
+
+        function updateNavDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                if (index + 1 === currentPage) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // Quiz functions
+        function rightAnswer(element) {
+            element.style.background = '#2ecc71';
+            element.style.color = 'white';
+            element.style.borderColor = '#2ecc71';
+            document.getElementById('quizResult').textContent = '✨ That\'s right! You know me so well! ✨';
+            setTimeout(() => {
+                nextPage();
+            }, 1500);
+        }
+
+        function wrongAnswer(element) {
+            element.style.background = '#e74c3c';
+            element.style.color = 'white';
+            element.style.borderColor = '#e74c3c';
+            setTimeout(() => {
+                element.style.background = '#fff';
+                element.style.color = '#333';
+                element.style.borderColor = '#f093fb';
+            }, 500);
+        }
+
+        // Calculate days since engagement
+       function calculateDays() {
+    const today = new Date();
+
+    // Set to 7 days ago
+    const engagementDate = new Date();
+    engagementDate.setDate(today.getDate() - 7);
+
+    const diffTime = Math.abs(today - engagementDate);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    document.getElementById('daysSince').textContent = diffDays;
+}
+
+        // Initialize
+        window.onload = function() {
+            createHearts();
+            createNavDots();
+            calculateDays();
+        };
+    </script>
+</body>
+</html>
